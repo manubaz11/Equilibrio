@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Equilibrio">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
-  @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url('fonts/bricolage.woff2') format('woff2');}
-  @font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/onest-400.woff2') format('woff2');}
-  @font-face{font-family:'Onest';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/onest-500.woff2') format('woff2');}
-  @font-face{font-family:'Onest';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/onest-600.woff2') format('woff2');}
+  @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url('bricolage.woff2') format('woff2');}
+  @font-face{font-family:'Onest';font-style:normal;font-weight:400;font-display:swap;src:url('onest-400.woff2') format('woff2');}
+  @font-face{font-family:'Onest';font-style:normal;font-weight:500;font-display:swap;src:url('onest-500.woff2') format('woff2');}
+  @font-face{font-family:'Onest';font-style:normal;font-weight:600;font-display:swap;src:url('onest-600.woff2') format('woff2');}
   :root{
     color-scheme: dark;
     --bg:#12101b; --surface:#1b1827; --surface-2:#252235; --line:#2f2b42; --card-border:transparent;
@@ -1329,10 +1329,11 @@
   if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(() => {}); }
   let waitingWorker = null;
   function showUpdate(worker){ waitingWorker = worker; $('updateNotice').hidden = false; }
-  $('updateBtn').onclick = () => { if(waitingWorker) waitingWorker.postMessage({type:'SKIP_WAITING'}); else location.reload(); };
+  let updating = false;
+  $('updateBtn').onclick = () => { updating = true; if(waitingWorker) waitingWorker.postMessage({type:'SKIP_WAITING'}); else location.reload(); };
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     let reloading = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if(reloading) return; reloading = true; location.reload(); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if(reloading || !updating) return; reloading = true; location.reload(); });
     navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
       if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
       reg.addEventListener('updatefound', () => {

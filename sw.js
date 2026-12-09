@@ -3,8 +3,8 @@ const VERSION = '1.0.0';
 const CACHE = 'equilibrio-' + VERSION;
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './fonts/bricolage.woff2', './fonts/onest-400.woff2', './fonts/onest-500.woff2', './fonts/onest-600.woff2',
-  './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
+  './bricolage.woff2', './onest-400.woff2', './onest-500.woff2', './onest-600.woff2',
+  './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {
